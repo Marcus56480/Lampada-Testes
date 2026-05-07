@@ -9,18 +9,21 @@
 const int PinLampada = 20;
 const char TOPICO_COMANDO[] = "senai134/marcusVini/esp32/comando";
 
+String horario;
+
 void tratarMensagemRecebida(const char *topico, const String &mensagem);
 void tratarJsonComando(const String &mensagem);
+void controleDaLampada();
 
 void setup()
 {
   conectarMQTT();
-  configuraDebug();
-  conectarWifi();
+  configurarDebug();
+  conectarWiFi();
   configurarMQTT();
   registrarCallbackMensagem(tratarMensagemRecebida);
   pinMode(PinLampada, OUTPUT);
-  Serial.begin(9600);
+  controleDaLampada();
 }
 
 void loop()
@@ -67,10 +70,29 @@ void tratarJsonComando(const String &mensagem)
     return;
   }
 
-  if(doc["lampada"].is<bool>());
+  if(!erro)
   {
-    bool estadoLampada = doc["lampada"].as<bool>();
-    digitalWrite(20, estadoLampada);
-    Serial.println(estadoLampada);
+    horario = doc["location"] ["localtime"].as<int>();
+    horario.substring(11);
+  }
+}
+
+void controleDaLampada()
+{
+  if(horario == "18:00")
+  {
+    digitalWrite(20, HIGH);
+    debugInfo("Lampada Ligada");
+  }
+
+  else if (horario == "00:00")
+  {
+    digitalWrite(20, LOW);
+   debugInfo("Lampada desligada");
+  }
+
+  else 
+  {
+    debugInfo("Lampada Desligada Por causa do Horario");
   }
 }

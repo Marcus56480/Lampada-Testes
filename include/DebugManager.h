@@ -7,7 +7,7 @@
 #define DEBUG_ERRO 1
 #define DEBUG_TUDO 2
 
-void configuraDebug();
+void configurarDebug();
 
 void debugErro(const String& mensagem);
 void debugInfo(const String& mensagem);
@@ -15,6 +15,6 @@ void debugInfo(const String& mensagem);
 void debugErroSemLinha(const String& mensagem);
 void debugInfoSemLinha(const String& mensagem);
 
-int obterNivelDeDebugAtual();
+uint32_t obterNivelDebugAtual();
 
 #endif

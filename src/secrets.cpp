@@ -1,22 +1,24 @@
-#include "secrets.h"
 #include <Arduino.h>
+#include "secrets.h"
 
-//Configuraçoes WIFI
+//Configurações do WiFi
 const char* WIFI_SSID = "SALA 09";
 const char* WIFI_SENHA = "info@134";
 
-//================================
-//MQTT Público ou Local 
-//================================
+const char *URL_API = "https://api.weatherapi.com/v1/current.json?key=c11009a9d28749e6af4164128261604&q=Sao%20Caetano%20do%20Sul&lang=pt&authuser=1";
+
+//===================================
+//MQTT
+//===================================
 
 const bool USAR_AWS_IOT = false;
 
-const char* MQTT_BROKER = "db3ec257751a4c68933b64ae8b221d46.s1.eu.hivemq.cloud";
-const int MQTT_PORTA = 8883;
+const char* MQTT_BROKER = "broker.hivemq.com";
+const uint16_t MQTT_PORTA = 1883;
 
-const char*MQTT_CLIENT_ID = "esp32_marcus_vinicius";
+const char* MQTT_CLIENT_ID = "esp32_grupo7_receber";
 
-const char* MQTT_USUARIO = "marcus";
+const char* MQTT_USUARIO = "bowser";
 const char* MQTT_SENHA = "Senai@134";
 
 const bool MQTT_TLS = true;
@@ -55,29 +57,34 @@ emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
 -----END CERTIFICATE-----
 )EOF";
 
+//
+
 const char* TOPICOS_PUBLICAR[] = {
-    "senai134/marcusVini/esp32/status",
-    "senai134/marcusVini/esp32/log",
-    "senai134/marcusVini/esp32/resposta"
+    "casa/arcondicionado", 
+    "casa/horario",
+    "casa/clima",
+    "casa/temperatura"
 };
-const int TOTAL_TOPICOS_PUBLICAR = 3;
+
+const uint16_t TOTAL_TOPICOS_PUBLICAR = 4;
 
 const char* TOPICOS_RECEBER[] = {
-    "senai134/marcusVini/esp32/comando",
-    "senai134/marcusVini/esp32/config",
-    "senai134/marcusVini/esp32/display"
+    "casa/arcondicionado", 
+    "casa/horario",
+    "casa/clima",
+    "casa/temperatura"
 };
 
-const int TOTAL_TOPICOS_RECEBER = 3;
+const uint16_t TOTAL_TOPICOS_RECEBER = 4;
 
-//================================
+//===================================
 //DEBUG
-//================================
+//===================================
 
-// 0 = Sem mensagens 
-// 1 = Apenas erros 
-// 2 = Todas as mensagens 
-const int DEBUG_NIVEL_INICIAL = 2;
+// 0 = Sem mensagens
+// 1 = Apenas erros
+// 2 = Todas as mensagens
+const uint16_t DEBUG_NIVEL_INICIAL  = 2;
 
 // Pino usado para forçar todas as mensagens
-const int PINO_HABILITA_DEBUG_COMPLETO = 4;
+const uint16_t PINO_HABILITA_DEBUG_COMPLETO = 4;

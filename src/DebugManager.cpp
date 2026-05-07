@@ -1,10 +1,13 @@
+// BIBLIOTECAS
 #include <Arduino.h>
+
+// ARQUIVOS LOCAIS
 #include "DebugManager.h"
 #include "secrets.h"
 
-int nivelDebugAtual = DEBUG_NIVEL_INICIAL;
+uint32_t nivelDebugAtual = DEBUG_NIVEL_INICIAL;
 
-void debugErro(const String &mensagem)
+void debugErro(const String& mensagem)
 {
     if (nivelDebugAtual >= DEBUG_ERRO)
     {
@@ -13,7 +16,7 @@ void debugErro(const String &mensagem)
     }
 }
 
-void debugInfo(const String &mensagem)
+void debugInfo(const String& mensagem)
 {
     if (nivelDebugAtual >= DEBUG_TUDO)
     {
@@ -22,7 +25,7 @@ void debugInfo(const String &mensagem)
     }
 }
 
-void debugErroSemLinha(const String &mensagem)
+void debugErroSemLinha(const String& mensagem)
 {
     if (nivelDebugAtual >= DEBUG_ERRO)
     {
@@ -30,7 +33,7 @@ void debugErroSemLinha(const String &mensagem)
     }
 }
 
-void debugInfoSemLinha(const String &mensagem)
+void debugInfoSemLinha(const String& mensagem)
 {
     if (nivelDebugAtual >= DEBUG_TUDO)
     {
@@ -38,42 +41,40 @@ void debugInfoSemLinha(const String &mensagem)
     }
 }
 
-int obterNivelDebugAtual()
+uint32_t obterNivelDebugAtual()
 {
     return nivelDebugAtual;
 }
 
-void configuraDebug()
+void configurarDebug()
 {
     Serial.begin(9600);
     delay(1000);
 
     pinMode(PINO_HABILITA_DEBUG_COMPLETO, INPUT_PULLUP);
 
-    if (digitalRead(PINO_HABILITA_DEBUG_COMPLETO == LOW))
+    if (digitalRead(PINO_HABILITA_DEBUG_COMPLETO) == LOW)
     {
         nivelDebugAtual = DEBUG_TUDO;
     }
-
     else
     {
         nivelDebugAtual = DEBUG_NIVEL_INICIAL;
     }
 
     debugInfoSemLinha("\n\n\n\n\n\r");
-
-    debugInfo("==========================");
+    debugInfo("===================");
     debugInfo(" ESP32 Iniciado");
     debugInfo(" Sistema de debug ativo");
 
     if (nivelDebugAtual == DEBUG_TUDO)
     {
-        Serial.println("[INFO] Debug Iniciado em modo completo");
+        Serial.print("[INFO] Debug iniciado em modo completo");
     }
-
+    
     else if (nivelDebugAtual == DEBUG_ERRO)
     {
-        Serial.println("[INFO] Debug Iniciado em apenas erros");
+         Serial.print("[INFO] Debug iniciado em apenas erros");
     }
-    debugInfo("==========================");
+    debugInfo("===================");
 }

@@ -9,17 +9,16 @@ void garantirMQTTConectado();
 void loopMQTT();
 
 void publicarMensagem(const char* topico, const char* mensagem);
+void publicarMensagemNoTopico(uint32_t indiceTopico, const char* mensagem);
 
 bool mqttEstaConectado();
 
-const char* obterTopicoPublicacao(int indiceTopico);
-const char* obtrTopicoRecebimento(int indiceTopico);
-int obterTotalTopicosRecebimento();
+const char* obterTopicoPublicacao(uint32_t indiceTopico);
+const char* obterTopicoRecebimento(uint32_t indiceTopico);
+uint32_t obterTotalTopicosRecebimento();
 
 typedef void (*CallbackMensagemMQTT)(const char* topico, const String& mensagem);
 
 void registrarCallbackMensagem(CallbackMensagemMQTT callback);
-
-void publicarMensagemNoTopico(int indiceTopico, const char* mensagem);
 
 #endif
